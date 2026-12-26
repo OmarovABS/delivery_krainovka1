@@ -13,9 +13,8 @@ export interface MenuItem {
   description: string;
   price: number;
   weight: string;
-  image?: string;
+  image: string;
   popular?: boolean;
-  spicy?: boolean;
 }
 
 export const menuCategories: MenuCategory[] = [
@@ -49,6 +48,7 @@ export const menuItems: MenuItem[] = [
     description: "Лосось, сливочный сыр, огурец и рис",
     price: 349,
     weight: "240 г",
+    image: "/images/philadelphia.webp",
     popular: true,
   },
   {
@@ -58,6 +58,7 @@ export const menuItems: MenuItem[] = [
     description: "Лосось, авокадо, огурец, икра тобико и майонез",
     price: 329,
     weight: "230 г",
+    image: "/images/california-salmon.webp",
   },
   {
     id: "baked-shrimp",
@@ -66,6 +67,7 @@ export const menuItems: MenuItem[] = [
     description: "Креветка, сливочный сыр, огурец и пряный соус",
     price: 339,
     weight: "250 г",
+    image: "/images/baked-shrimp.webp",
     popular: true,
   },
   {
@@ -75,23 +77,7 @@ export const menuItems: MenuItem[] = [
     description: "Угорь, сливочный сыр, огурец, авокадо и соус унаги",
     price: 429,
     weight: "260 г",
-  },
-  {
-    id: "spicy-tuna",
-    category: "rolls",
-    name: "Пряный тунец",
-    description: "Тунец, огурец, зелёный лук и соус спайси",
-    price: 319,
-    weight: "220 г",
-    spicy: true,
-  },
-  {
-    id: "avocado-maki",
-    category: "rolls",
-    name: "Авокадо маки",
-    description: "Авокадо, рис, нори и кунжут",
-    price: 159,
-    weight: "120 г",
+    image: "/images/dragon.webp",
   },
   {
     id: "margherita",
@@ -100,6 +86,7 @@ export const menuItems: MenuItem[] = [
     description: "Томатный соус, моцарелла, томаты и базилик",
     price: 399,
     weight: "30 см",
+    image: "/images/margherita.webp",
   },
   {
     id: "pepperoni",
@@ -108,6 +95,7 @@ export const menuItems: MenuItem[] = [
     description: "Пепперони, моцарелла, томатный соус и орегано",
     price: 449,
     weight: "30 см",
+    image: "/images/pepperoni.webp",
     popular: true,
   },
   {
@@ -117,6 +105,7 @@ export const menuItems: MenuItem[] = [
     description: "Моцарелла, пармезан, дор блю и сливочный соус",
     price: 479,
     weight: "30 см",
+    image: "/images/four-cheeses.webp",
   },
   {
     id: "meat-pizza",
@@ -125,14 +114,7 @@ export const menuItems: MenuItem[] = [
     description: "Ветчина, пепперони, курица, моцарелла и томатный соус",
     price: 529,
     weight: "30 см",
-  },
-  {
-    id: "hawaiian",
-    category: "pizza",
-    name: "Гавайская",
-    description: "Курица, ананас, моцарелла и сливочный соус",
-    price: 459,
-    weight: "30 см",
+    image: "/images/meat-pizza.webp",
   },
   {
     id: "set-for-two",
@@ -141,6 +123,7 @@ export const menuItems: MenuItem[] = [
     description: "Филадельфия, Калифорния, запечённый с креветкой и авокадо маки",
     price: 1190,
     weight: "830 г",
+    image: "/images/set-for-two.webp",
     popular: true,
   },
   {
@@ -150,6 +133,7 @@ export const menuItems: MenuItem[] = [
     description: "Шесть разных роллов, имбирь, васаби и соевый соус",
     price: 2390,
     weight: "1,6 кг",
+    image: "/images/set-company.webp",
   },
   {
     id: "sea-buckthorn",
@@ -158,6 +142,7 @@ export const menuItems: MenuItem[] = [
     description: "Облепиха, апельсин и немного мёда",
     price: 149,
     weight: "300 мл",
+    image: "/images/sea-buckthorn.webp",
   },
   {
     id: "yuzu-lemonade",
@@ -166,13 +151,10 @@ export const menuItems: MenuItem[] = [
     description: "Юдзу, лайм, мята и сильногазированная вода",
     price: 179,
     weight: "350 мл",
-  },
-  {
-    id: "jasmine-tea",
-    category: "drinks",
-    name: "Жасминовый чай",
-    description: "Зелёный чай с нежным цветочным ароматом",
-    price: 129,
-    weight: "300 мл",
+    image: "/images/yuzu-lemonade.webp",
   },
 ];
+
+export function formatPrice(value: number): string {
+  return `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
+}

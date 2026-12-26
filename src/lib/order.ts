@@ -26,24 +26,14 @@ export function formatOrderMessage(lines: OrderLine[]): string {
   const itemLines = selectedLines.map(
     (line) => `${line.quantity} × ${line.name} — ${line.price * line.quantity} ₽`,
   );
-  const total = selectedLines.reduce(
-    (sum, line) => sum + line.price * line.quantity,
-    0,
-  );
+  const total = selectedLines.reduce((sum, line) => sum + line.price * line.quantity, 0);
 
-  return [
-    "Здравствуйте! Хочу оформить заказ:",
-    "",
-    ...itemLines,
-    "",
-    `Итого: ${total} ₽`,
-  ].join("\n");
+  return ["Здравствуйте! Хочу оформить заказ:", "", ...itemLines, "", `Итого: ${total} ₽`].join(
+    "\n",
+  );
 }
 
-export function buildWhatsAppOrderUrl(
-  lines: OrderLine[],
-  phone = whatsappPhone,
-): string {
+export function buildWhatsAppOrderUrl(lines: OrderLine[], phone = whatsappPhone): string {
   const normalizedPhone = normalizeWhatsAppPhone(phone);
   const message = formatOrderMessage(lines);
 

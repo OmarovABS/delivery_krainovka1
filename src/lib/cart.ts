@@ -14,22 +14,13 @@ export function addToCart(cart: CartLine[], item: MenuItem): CartLine[] {
     );
   }
 
-  return [
-    ...cart,
-    { id: item.id, name: item.name, price: item.price, quantity: 1 },
-  ];
+  return [...cart, { id: item.id, name: item.name, price: item.price, quantity: 1 }];
 }
 
-export function changeCartQuantity(
-  cart: CartLine[],
-  itemId: string,
-  change: number,
-): CartLine[] {
+export function changeCartQuantity(cart: CartLine[], itemId: string, change: number): CartLine[] {
   return cart
     .map((line) =>
-      line.id === itemId
-        ? { ...line, quantity: Math.max(0, line.quantity + change) }
-        : line,
+      line.id === itemId ? { ...line, quantity: Math.max(0, line.quantity + change) } : line,
     )
     .filter((line) => line.quantity > 0);
 }

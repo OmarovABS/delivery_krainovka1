@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  buildWhatsAppOrderUrl,
-  formatOrderMessage,
-  normalizeWhatsAppPhone,
-} from "@/lib/order";
+import { buildWhatsAppOrderUrl, formatOrderMessage, normalizeWhatsAppPhone } from "@/lib/order";
 
 describe("WhatsApp ordering", () => {
   it("converts the Russian 8-prefix number to the WhatsApp format", () => {
@@ -23,9 +19,7 @@ describe("WhatsApp ordering", () => {
   });
 
   it("builds a WhatsApp link with the encoded order", () => {
-    const url = buildWhatsAppOrderUrl([
-      { name: "Маргарита", quantity: 1, price: 399 },
-    ]);
+    const url = buildWhatsAppOrderUrl([{ name: "Маргарита", quantity: 1, price: 399 }]);
 
     expect(url.startsWith("https://wa.me/79898851080?text=")).toBe(true);
     expect(decodeURIComponent(url)).toContain("1 × Маргарита — 399 ₽");

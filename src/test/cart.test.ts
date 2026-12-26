@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  addToCart,
-  changeCartQuantity,
-  getCartCount,
-  getCartTotal,
-} from "@/lib/cart";
+import { addToCart, changeCartQuantity, getCartCount, getCartTotal } from "@/lib/cart";
 import { menuItems } from "@/lib/menu";
 
 describe("Cart", () => {
