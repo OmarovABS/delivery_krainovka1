@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аминат — пицца и роллы</title>
+  <meta name="description" content="Пицца, горячие и холодные роллы с доставкой через WhatsApp.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="На главную">Аминат</a>
+      <button class="cart-button" id="openCart" type="button" aria-label="Открыть корзину">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-button-label">Корзина</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Доставка пиццы и роллов">
+      <div class="hero-copy">
+        <span class="hero-label">Доставка из «Аминат»</span>
+        <h1>Пицца и роллы<br><strong>для хорошего вечера</strong></h1>
+        <p>Свежие блюда, быстрая доставка и простой заказ в WhatsApp.</p>
+        <a class="hero-button" href="#menuContent">Смотреть меню</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Пицца и роллы"></div>
+    </section>
+
+    <div class="menu-layout">
+      <nav class="categories" id="categories" aria-label="Категории меню"></nav>
+      <div class="menu-content" id="menuContent"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">Аминат</span>
+      <span>Заказ через WhatsApp</span>
+    </div>
+  </footer>
+
+  <button class="mobile-cart" id="mobileCart" type="button" hidden>
+    <span class="mobile-cart-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2"/></svg>
+      Корзина
+    </span>
+    <span id="mobileCartInfo"></span>
+  </button>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-modal="true" role="dialog" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="cartTitle">Корзина</h2>
+        <p>Проверьте блюда перед отправкой заказа</p>
+      </div>
+      <button class="drawer-close" id="closeCart" type="button" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <fieldset class="delivery-options">
+        <legend>Способ получения</legend>
+        <label>
+          <input type="radio" name="fulfillment" value="Доставка (такси)" checked>
+          <span>Доставка <small>(такси)</small></span>
+        </label>
+        <label>
+          <input type="radio" name="fulfillment" value="Заберу сам(а)">
+          <span>Заберу сам(а)</span>
+        </label>
+      </fieldset>
+      <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
+      <a class="whatsapp-button" id="whatsappLink" href="#" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.9 7l-4.1 1 1.1-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.2c-.3-.7-.6-.7-.9-.7H7.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5l-2.1-1c-.3-.1-.5-.2-.8.2l-.9 1.1c-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-1-1.7-2.2-1.9-2.5-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.6.1-.2.1-.4 0-.6L9 8.2Z"/></svg>
+        Заказать в WhatsApp
+      </a>
+      <p>Откроется WhatsApp с готовым списком блюд и суммой заказа</p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
