@@ -167,15 +167,18 @@ function updateCart() {
     </div>`;
     cartFooter.hidden = true;
   } else {
-    cartItems.innerHTML = `<ul style="list-style:none;margin:0;padding:0">${[...cart.values()].map(line => `<li class="cart-line">
-      <div class="cart-line-head">
-        <div><h3>${line.name}</h3><p>${formatPrice(line.price)} за порцию</p></div>
-        <span class="cart-line-price">${formatPrice(line.price * line.quantity)}</span>
-      </div>
-      <div class="quantity-control" style="width:max-content;margin-top:16px">
-        <button type="button" data-change="${line.id}" data-delta="-1" aria-label="Уменьшить количество">−</button>
-        <span>${line.quantity}</span>
-        <button type="button" data-change="${line.id}" data-delta="1" aria-label="Увеличить количество">+</button>
+    cartItems.innerHTML = `<ul style="list-style:none;margin:0;padding:0">${[...cart.values()].map(line => `<li class="cart-line line-added">
+      <img class="cart-line-image" src="${line.image}" alt="${line.name}" loading="lazy" decoding="async">
+      <div class="cart-line-main">
+        <div class="cart-line-head">
+          <div class="cart-line-title"><h3>${line.name}</h3><p>${formatPrice(line.price)} за порцию</p></div>
+          <span class="cart-line-price">${formatPrice(line.price * line.quantity)}</span>
+        </div>
+        <div class="quantity-control cart-line-qty">
+          <button type="button" data-change="${line.id}" data-delta="-1" aria-label="Уменьшить количество">−</button>
+          <span>${line.quantity}</span>
+          <button type="button" data-change="${line.id}" data-delta="1" aria-label="Увеличить количество">+</button>
+        </div>
       </div>
     </li>`).join("")}</ul>`;
     cartFooter.hidden = false;

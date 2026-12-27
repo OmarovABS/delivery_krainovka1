@@ -78,20 +78,21 @@
         </label>
       </fieldset>
       <fieldset class="delivery-details" id="deliveryDetails" hidden>
-        <legend>Данные для доставки</legend>
-        <label>
-          <span>Имя</span>
-          <input type="text" id="customerName" placeholder="Как к вам обращаться" autocomplete="name">
-        </label>
-        <label>
-          <span>Фамилия</span>
-          <input type="text" id="customerSurname" placeholder="Ваша фамилия" autocomplete="family-name">
-        </label>
-        <label class="delivery-details-full">
-          <span>Адрес доставки</span>
-          <input type="text" id="customerAddress" placeholder="Улица, дом, квартира" autocomplete="street-address">
-        </label>
-        <p class="delivery-hint" id="deliveryHint">Заполните данные, чтобы отправить заказ</p>
+        <div class="delivery-group">
+          <label class="delivery-row">
+            <span class="delivery-row-label">Имя</span>
+            <input type="text" id="customerName" placeholder="Как к вам обращаться" autocomplete="name">
+          </label>
+          <label class="delivery-row">
+            <span class="delivery-row-label">Фамилия</span>
+            <input type="text" id="customerSurname" placeholder="Ваша фамилия" autocomplete="family-name">
+          </label>
+          <label class="delivery-row">
+            <span class="delivery-row-label">Адрес</span>
+            <input type="text" id="customerAddress" placeholder="Улица, дом, квартира" autocomplete="street-address">
+          </label>
+        </div>
+        <p class="delivery-hint" id="deliveryHint">Заполните имя и адрес, чтобы отправить заказ</p>
       </fieldset>
       <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
       <a class="whatsapp-button" id="whatsappLink" href="#" target="_blank" rel="noreferrer">
