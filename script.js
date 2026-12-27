@@ -75,10 +75,9 @@ function renderMenu() {
       <p class="section-description">${category.description}</p>
       <div class="products">
         ${categoryItems.map(item => {
-          const quantity = cart.get(item.id)?.quantity || 0;
-          return `<article class="product-card">
+          return `<article class="product-card" data-product-id="${item.id}">
             <div class="product-image">
-              <img src="${item.image}" alt="${item.name}" width="1254" height="1254" loading="${item.id === "philadelphia" ? "eager" : "lazy"}">
+              <img src="${item.image}" alt="${item.name}" width="1254" height="1254" loading="lazy" decoding="async" fetchpriority="low">
               ${item.popular ? '<span class="popular">Популярное</span>' : ""}
             </div>
             <div class="product-info">
@@ -87,7 +86,7 @@ function renderMenu() {
               <p class="product-description">${item.description}</p>
               <div class="product-bottom">
                 <span class="price">${formatPrice(item.price)}</span>
-                ${quantity ? quantityControl(item, quantity) : `<button class="add-button" type="button" data-add="${item.id}">${plusIcon()}Добавить</button>`}
+                ${productBottomHTML(item)}
               </div>
             </div>
           </article>`;
@@ -110,7 +109,7 @@ function addItem(id) {
   if (!item) return;
   const current = cart.get(id);
   cart.set(id, { ...item, quantity: current ? current.quantity + 1 : 1 });
-  renderMenu();
+  updateProductControls();
   updateCart();
 }
 
@@ -120,8 +119,22 @@ function changeQuantity(id, delta) {
   const quantity = current.quantity + delta;
   if (quantity <= 0) cart.delete(id);
   else cart.set(id, { ...current, quantity });
-  renderMenu();
+  updateProductControls();
   updateCart();
+}
+
+function productBottomHTML(item) {
+  const quantity = cart.get(item.id)?.quantity || 0;
+  return quantity ? quantityControl(item, quantity) : `<button class="add-button" type="button" data-add="${item.id}">${plusIcon()}Добавить</button>`;
+}
+
+function updateProductControls() {
+  document.querySelectorAll("[data-product-id]").forEach(card => {
+    const item = items.find(entry => entry.id === card.dataset.productId);
+    if (!item) return;
+    const bottom = card.querySelector(".product-bottom");
+    if (bottom) bottom.innerHTML = productBottomHTML(item);
+  });
 }
 
 function getCartStats() {
@@ -208,6 +221,9 @@ document.addEventListener("click", event => {
   if (categoryLink) {
     document.querySelectorAll(".category-link").forEach(link => link.classList.remove("active"));
     categoryLink.classList.add("active");
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      categoryLink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   }
 });
 
@@ -221,9 +237,13 @@ document.addEventListener("keydown", event => {
 const observer = new IntersectionObserver(entries => {
   const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
   if (!visible) return;
+  const activeLink = document.querySelector(`.category-link[data-category="${visible.target.dataset.categorySection}"]`);
   document.querySelectorAll(".category-link").forEach(link => {
-    link.classList.toggle("active", link.dataset.category === visible.target.dataset.categorySection);
+    link.classList.toggle("active", link === activeLink);
   });
+  if (activeLink && window.matchMedia("(max-width: 640px)").matches) {
+    activeLink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
 }, { rootMargin: "-20% 0px -65%", threshold: [0, .2, .5] });
 
 document.querySelectorAll(".menu-section").forEach(section => observer.observe(section));
