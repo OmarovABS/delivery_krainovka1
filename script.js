@@ -184,8 +184,29 @@ function updateCart() {
     const selectedLines = [...cart.values()].filter(line => line.quantity > 0);
     const itemLines = selectedLines.map(line => `${line.quantity} × ${line.name} — ${line.price * line.quantity} ₽`);
     const fulfillment = document.querySelector('input[name="fulfillment"]:checked')?.value || "Доставка (такси)";
-    const message = ["Здравствуйте! Хочу оформить заказ:", "", ...itemLines, "", `Способ получения: ${fulfillment}`, `Итого: ${total} ₽`].join("\n");
-    document.getElementById("whatsappLink").href = `https://wa.me/79898851080?text=${encodeURIComponent(message)}`;
+    const isDelivery = fulfillment.startsWith("Доставка");
+    const details = document.getElementById("deliveryDetails");
+    if (details) details.hidden = !isDelivery;
+    const name = document.getElementById("customerName")?.value.trim() || "";
+    const surname = document.getElementById("customerSurname")?.value.trim() || "";
+    const address = document.getElementById("customerAddress")?.value.trim() || "";
+    const customerName = [name, surname].filter(Boolean).join(" ");
+    const detailsFilled = !isDelivery || (customerName && address);
+
+    const messageLines = ["Здравствуйте! Хочу оформить заказ:", ""];
+    if (isDelivery && customerName) messageLines.push(`Имя: ${customerName}`);
+    if (isDelivery && address) messageLines.push(`Адрес: ${address}`);
+    if (messageLines.length > 2) messageLines.push("");
+    messageLines.push(...itemLines, "", `Способ получения: ${fulfillment}`, `Итого: ${total} ₽`);
+    const message = messageLines.join("\n");
+
+    const whatsappLink = document.getElementById("whatsappLink");
+    whatsappLink.href = detailsFilled ? `https://wa.me/79898851080?text=${encodeURIComponent(message)}` : "#";
+    whatsappLink.classList.toggle("disabled", !detailsFilled);
+    whatsappLink.setAttribute("aria-disabled", String(!detailsFilled));
+
+    const hint = document.getElementById("deliveryHint");
+    if (hint) hint.hidden = !isDelivery || detailsFilled;
   }
 }
 
@@ -249,5 +270,14 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".menu-section").forEach(section => observer.observe(section));
 
 document.addEventListener("change", event => {
-  if (event.target.matches('input[name="fulfillment"]')) updateCart();
+  if (event.target.matches('input[name="fulfillment"]')) {
+    const isDelivery = event.target.value.startsWith("Доставка");
+    const details = document.getElementById("deliveryDetails");
+    if (details) details.hidden = !isDelivery;
+    updateCart();
+  }
+});
+
+document.addEventListener("input", event => {
+  if (event.target.matches("#customerName, #customerSurname, #customerAddress")) updateCart();
 });

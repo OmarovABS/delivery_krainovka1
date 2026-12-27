@@ -77,6 +77,22 @@
           <span>Заберу сам(а)</span>
         </label>
       </fieldset>
+      <fieldset class="delivery-details" id="deliveryDetails" hidden>
+        <legend>Данные для доставки</legend>
+        <label>
+          <span>Имя</span>
+          <input type="text" id="customerName" placeholder="Как к вам обращаться" autocomplete="name">
+        </label>
+        <label>
+          <span>Фамилия</span>
+          <input type="text" id="customerSurname" placeholder="Ваша фамилия" autocomplete="family-name">
+        </label>
+        <label class="delivery-details-full">
+          <span>Адрес доставки</span>
+          <input type="text" id="customerAddress" placeholder="Улица, дом, квартира" autocomplete="street-address">
+        </label>
+        <p class="delivery-hint" id="deliveryHint">Заполните данные, чтобы отправить заказ</p>
+      </fieldset>
       <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
       <a class="whatsapp-button" id="whatsappLink" href="#" target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.9 7l-4.1 1 1.1-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.2c-.3-.7-.6-.7-.9-.7H7.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5l-2.1-1c-.3-.1-.5-.2-.8.2l-.9 1.1c-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-1-1.7-2.2-1.9-2.5-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.6.1-.2.1-.4 0-.6L9 8.2Z"/></svg>
