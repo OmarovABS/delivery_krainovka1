@@ -199,8 +199,8 @@ footer { margin-top: 32px; border-top: 1px solid var(--border); }
   .footer-inner { padding: 20px 12px 84px; }
   .footer-brand { font-size: 10px; }
 
-  .hero { min-height: 390px; display: block; margin-bottom: 18px; border-radius: 22px; }
-  .hero-copy { height: 390px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; background: linear-gradient(0deg,rgba(45,27,20,.84) 0%,rgba(45,27,20,.18) 72%,transparent 100%); }
+  .hero { min-height: 300px; display: block; margin-bottom: 18px; border-radius: 22px; }
+  .hero-copy { height: 300px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; background: linear-gradient(0deg,rgba(45,27,20,.84) 0%,rgba(45,27,20,.18) 72%,transparent 100%); }
   .hero-label { align-self: flex-start; margin-bottom: 10px; }
   .hero h1 { font-size: 30px; line-height: 1.12; }
   .hero h1 strong { color: #fff; }
